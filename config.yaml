@@ -1,0 +1,27 @@
+node2vec:
+  embedding_dim: 64
+  walk_length: 20
+  context_size: 10
+  walks_per_node: 10
+  num_epochs: 100
+  lr: 0.01
+  batch_size: 128
+
+experiments:
+  - name: "DFS-biased"
+    p: 1.0
+    q: 0.5
+    description: "p=1, q=0.5 — favors DFS, captures homophily"
+  - name: "BFS-biased"
+    p: 0.5
+    q: 2.0
+    description: "p=0.5, q=2 — favors BFS, captures structural roles"
+
+tsne:
+  n_components: 2
+  random_state: 42
+  perplexity: 10
+
+output:
+  save_html: true
+  html_path: "outputs/node2vec_comparison.html"
